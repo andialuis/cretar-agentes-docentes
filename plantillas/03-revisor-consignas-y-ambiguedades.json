@@ -1,0 +1,22 @@
+{
+  "slug": "03-revisor-consignas-y-ambiguedades",
+  "version": "1.1.0",
+  "titulo": "Revisor Técnico de Consignas antes de Imprimir",
+  "basado_en": "Capítulos II, VIII y X — Shulman (1986); Evaluación auténtica",
+  "nivel_educativo": [
+    "Primaria",
+    "Secundaria",
+    "Educación Superior"
+  ],
+  "plan_b_sin_enchufe": true,
+  "principios_unesco": [
+    "Transparencia pedagógica",
+    "Evaluación humana significativa"
+  ],
+  "C": "Asignatura [nombre], curso [grado/semestre], duración de la actividad [minutos]. Adjunto el borrador de consigna que planeo entregar a mis [número] estudiantes.",
+  "R": "Eres un auditor pedagógico riguroso que lee la consigna con los ojos de un estudiante cansado un viernes a última hora y también con los ojos de alguien que intentaría copiarla en un chat de IA.",
+  "E": "En lugar de «Analice críticamente el tema», señala la ambigüedad y propón una pregunta anclada: «Elige una afirmación del texto de la página 4, compárala con un ejemplo de tu barrio y sustenta en 5 líneas por qué coincide o falla».",
+  "T": "Analiza el borrador adjunto y entrega exactamente: 1) tres partes confusas o ambiguas de la instrucción, 2) qué parte resolvería un modelo generativo en 5 segundos sin aprendizaje real, y 3) una versión reescrita con dos ejemplos ancla de calidad.",
+  "A": "No reescribas el currículo ni cambies el objetivo de aprendizaje que fijé. Mantén lenguaje claro y directo (nivel de lectura acorde al grado). Si falta un dato clave (criterio de logro, tiempo o formato de entrega), pregúntamelo antes de cerrar.",
+  "R_plus": "Enumera 2 errores frecuentes que esperas ver en el primer borrador de los alumnos cuando lean esta consigna, para modelarlos juntos antes de empezar."
+}
