@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLANTILLAS_DIR = os.path.join(ROOT, "plantillas")
 SCHEMA_PATH = os.path.join(ROOT, "schema", "agente.schema.json")
 DIST_PATH = os.path.join(ROOT, "dist", "CRETA_R_Pack_Completo.txt")
+BUILDER_PATH = os.path.join(ROOT, "builder.html")
 
 SECTIONS_MD = [
     "[C - CONTEXTO]",
@@ -59,7 +60,23 @@ def compile_prompt_text(ag):
     )
 
 
-def validate_all():
+def extract_builder_agents():
+    with open(BUILDER_PATH, encoding="utf-8") as f:
+        html = f.read()
+    m = re.search(r"const AGENTS = (\[.*?\]);\s*\n", html, re.S)
+    assert m is not None, "builder.html: no se encontró la declaración 'const AGENTS = [...];'"
+    return json.loads(m.group(1)), html, m
+
+
+def sync_builder(agents):
+    _, html, m = extract_builder_agents()
+    payload = json.dumps(agents, ensure_ascii=False)
+    updated = html[: m.start()] + f"const AGENTS = {payload};\n" + html[m.end() :]
+    with open(BUILDER_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(updated)
+
+
+def validate_all(check_builder=True):
     schema = load_schema()
     json_files = sorted(glob.glob(os.path.join(PLANTILLAS_DIR, "*.json")))
     md_files = sorted(glob.glob(os.path.join(PLANTILLAS_DIR, "*.md")))
@@ -83,17 +100,26 @@ def validate_all():
         for letter_key in ["C", "R", "E", "T", "A", "R_plus"]:
             assert data[letter_key] in md_txt, f"{os.path.basename(mp)}: contenido desincronizado en {letter_key}"
         agents.append(data)
+
+    if check_builder and os.path.exists(BUILDER_PATH):
+        builder_agents, _, _ = extract_builder_agents()
+        assert builder_agents == agents, "builder.html está desincronizado respecto a plantillas/*.json (ejecuta --sync-builder)"
     return agents
 
 
 def main():
     parser = argparse.ArgumentParser(description="Valida y compila plantillas CRETA+R")
-    parser.add_argument("--check", action="store_true", help="Valida esquema JSON y paridad Markdown")
+    parser.add_argument("--check", action="store_true", help="Valida esquema JSON, paridad Markdown y builder.html")
+    parser.add_argument("--sync-builder", action="store_true", help="Actualiza const AGENTS en builder.html desde plantillas/*.json")
     parser.add_argument("--build-pack", action="store_true", help="Genera dist/CRETA_R_Pack_Completo.txt")
     parser.add_argument("--export", metavar="SLUG", help="Imprime el prompt limpio de un agente por slug")
     args = parser.parse_args()
 
-    agents = validate_all()
+    agents = validate_all(check_builder=not args.sync_builder)
+
+    if args.sync_builder:
+        sync_builder(agents)
+        print(f"Sincronizado: {BUILDER_PATH} ({len(agents)} agentes)")
 
     if args.export:
         match = [a for a in agents if a["slug"] == args.export]
@@ -112,7 +138,7 @@ def main():
                 f.write(compile_prompt_text(ag) + "\n" + ("-" * 72) + "\n\n")
         print(f"Compilado: {DIST_PATH} ({len(agents)} agentes)")
 
-    print(f"OK: {len(agents)} agentes CRETA+R validados (JSON Schema + paridad Markdown).")
+    print(f"OK: {len(agents)} agentes CRETA+R validados (JSON Schema + paridad Markdown + builder.html).")
     return 0
 
 

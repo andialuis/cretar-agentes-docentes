@@ -23,6 +23,11 @@ class TestCretarAgents(unittest.TestCase):
         for sec in vc.SECTIONS_MD:
             self.assertIn(sec, compiled)
 
+    def test_builder_html_synced_with_plantillas(self):
+        agents = vc.validate_all(check_builder=True)
+        builder_agents, _, _ = vc.extract_builder_agents()
+        self.assertEqual(builder_agents, agents)
+
 
 if __name__ == "__main__":
     unittest.main()
