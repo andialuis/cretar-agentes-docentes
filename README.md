@@ -5,6 +5,8 @@
 
 Colección validada de **7 plantillas listas para usar**, constructor web offline ([`builder.html`](builder.html)), esquema JSON formal y compilador CLI para asistentes de IA bajo el principio **humano en el bucle (UNESCO)** — basada en [*Didáctica con Viveza Criolla*](https://andialuis.com/libro).
 
+**Probar constructor en vivo (sin instalar nada):** https://andialuis.github.io/cretar-agentes-docentes/
+
 ![Vista del constructor offline de agentes CRETA+R](docs/preview.png)
 
 ## ¿Qué incluye esta versión (v1.1)?
@@ -18,7 +20,19 @@ Colección validada de **7 plantillas listas para usar**, constructor web offlin
   6. `06-planificador-clase-en-cancha-inclinada` — Secuencia de clase en 5 momentos con Peaje de entrada.
   7. `07-adaptador-casos-cuatro-filtros` — Casos escolares anonimizados bajo Protocolo de Cuatro Filtros.
 - **`builder.html`:** Interfaz 100 % offline en 1 archivo para personalizar grado, país, tema y conectividad y copiar o descargar el prompt listo.
-- **`schema/agente.schema.json` + `scripts/validar_y_compilar.py`:** Valida estructura, paridad Markdown/JSON y compila `dist/CRETA_R_Pack_Completo.txt`.
+- **`schema/agente.schema.json` + `scripts/validar_y_compilar.py`:** Valida estructura, paridad Markdown/JSON, sincronización de `builder.html` y compila `dist/CRETA_R_Pack_Completo.txt`.
+
+## Cómo agregar tu propia plantilla CRETA+R
+
+1. Duplica un par `plantillas/0X-<slug>.json` y `plantillas/0X-<slug>.md` y ajusta `slug`, `titulo` y los 6 bloques (`C`, `R`, `E`, `T`, `A`, `R_plus`).
+2. Sincroniza el constructor web y recompila el paquete completo:
+   ```bash
+   python scripts/validar_y_compilar.py --sync-builder --build-pack
+   ```
+3. Verifica integridad con las pruebas unitarias:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
 
 ## Verificación y uso CLI en local
 
