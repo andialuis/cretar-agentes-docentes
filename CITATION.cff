@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si utilizas las plantillas CRETA+R o su constructor offline en docencia o investigación, cítalas con los metadatos siguientes."
+type: software
+title: "Agentes Pedagógicos con el Marco CRETA+R"
+authors:
+  - family-names: "Andia Valverde"
+    given-names: "Luis Alfredo"
+    orcid: "https://orcid.org/0009-0000-7426-666X"
+version: "1.1.0"
+date-released: "2026-12-29"
+url: "https://github.com/andialuis/cretar-agentes-docentes"
+repository-code: "https://github.com/andialuis/cretar-agentes-docentes"
+license: MIT
+keywords:
+  - "cretar"
+  - "ia-educativa"
+  - "pedagogia"
+  - "unesco"
+  - "json-schema"
